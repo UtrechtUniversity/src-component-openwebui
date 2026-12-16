@@ -3,9 +3,19 @@
   hosts:
     - all
   gather_facts: true
+  vars:
+    _ollama_serve_models: >-
+      {{
+        model
+        | default('', true)
+        | split(',')
+        | map('trim')
+        | select
+        | list
+      }}
   roles:
     - role: ollama-serve
       vars:
-        ollama_serve_model: "{{ model }}"
+        ollama_serve_models: "{{ _ollama_serve_models }}"
         ollama_serve_version: "{{ ollama_version | default('') }}"
         ollama_serve_use_external_storage: "{{ ollama_use_external_storage | default(true, true) | bool }}"

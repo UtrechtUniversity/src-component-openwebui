@@ -44,9 +44,10 @@
     daemon_reload: true
     enabled: true
 
-- name: Pull requested model
+- name: Pull requested models
   tags: molecule-idempotence-notest
   ansible.builtin.command:
-    cmd: /opt/ollama/bin/ollama pull "{{ ollama_serve_model }}"
+    cmd: /opt/ollama/bin/ollama pull "{{ item }}"
+  loop: "{{ ollama_serve_models }}"
   when: ollama_serve_model | length > 0
   delay: 10
