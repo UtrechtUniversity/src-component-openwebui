@@ -49,5 +49,5 @@
   ansible.builtin.command:
     cmd: /opt/ollama/bin/ollama pull "{{ item }}"
   loop: "{{ ollama_serve_models }}"
-  when: ollama_serve_model | length > 0
+  when: ollama_serve_models | length > 0
   delay: 10
