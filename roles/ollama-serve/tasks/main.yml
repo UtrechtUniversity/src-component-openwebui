@@ -44,6 +44,31 @@
     daemon_reload: true
     enabled: true
 
+- name: Create ResearchCloud configuration directory
+  become: true
+  ansible.builtin.file:
+    path: "{{ ollama_serve_llm_manifest_path | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Publish the Ollama model manifest
+  become: true
+  ansible.builtin.copy:
+    dest: "{{ ollama_serve_llm_manifest_path }}"
+    content: >-
+      {{
+        {
+          'provider': 'ollama',
+          'models': ollama_serve_models,
+          'default_model': ollama_serve_models[0] | default('')
+        } | to_nice_yaml
+      }}
+    owner: root
+    group: root
+    mode: "0644"
+
 - name: Pull requested models
   tags: molecule-idempotence-notest
   ansible.builtin.command:
