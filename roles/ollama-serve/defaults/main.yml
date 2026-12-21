@@ -7,4 +7,6 @@ ollama_serve_env:
   OLLAMA_FLASH_ATTENTION: "1"
   OLLAMA_MODELS: "{{ ollama_serve_storage_path }}"
 ollama_serve_model: ""
+ollama_serve_models: "{{ [ollama_serve_model] if ollama_serve_model | length > 0 else [] }}"
 ollama_serve_version: "" # latest by default
+ollama_serve_llm_manifest_path: /etc/researchcloud/llm.yml
